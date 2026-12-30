@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 import { UserDetailRow } from './UserDetailRow';
+import { SendMessageDialog } from './SendMessageDialog';
 import type { AdminUserRow } from '@/lib/firebase/admin-stats';
 
 type SortKey = 'email' | 'name' | 'videoCount' | 'collectionCount' | 'createdAt';
@@ -47,6 +48,7 @@ function SortIcon({
 export function UsersTable({ users, labels }: Props) {
   const [sortKey, setSortKey] = useState<SortKey>('videoCount');
   const [sortDir, setSortDir] = useState<SortDir>('desc');
+  const [recipient, setRecipient] = useState<AdminUserRow | null>(null);
 
   function handleSort(key: SortKey) {
     if (sortKey === key) {
@@ -111,10 +113,17 @@ export function UsersTable({ users, labels }: Props) {
         </thead>
         <tbody className="divide-y">
           {sorted.map((u) => (
-            <UserDetailRow key={u.uid} user={u} labels={rowLabels} />
+            <UserDetailRow key={u.uid} user={u} labels={rowLabels} onMessage={setRecipient} />
           ))}
         </tbody>
       </table>
+      {recipient && (
+        <SendMessageDialog
+          key={recipient.uid}
+          recipient={recipient}
+          onClose={() => setRecipient(null)}
+        />
+      )}
     </div>
   );
 }

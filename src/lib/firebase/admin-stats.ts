@@ -5,6 +5,7 @@ export type AdminUserRow = {
   uid: string;
   email: string | null;
   name: string | null;
+  disabled: boolean;
   videoCount: number;
   collectionCount: number;
   createdAt: string | null;
@@ -33,6 +34,7 @@ export async function getAdminStats() {
     uid: u.uid,
     email: u.email ?? null,
     name: u.displayName ?? null,
+    disabled: u.disabled,
     videoCount: videoCounts.get(u.uid) ?? 0,
     collectionCount: collectionCounts.get(u.uid) ?? 0,
     createdAt: u.metadata.creationTime ?? null,

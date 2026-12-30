@@ -22,6 +22,17 @@ import { projectId, requireEmulator } from './safety';
 
 let env: RulesTestEnvironment;
 
+it.each(['owner', 'intruder', null])('keeps the inbox server-only for %s', async (uid) => {
+  const context = uid ? env.authenticatedContext(uid) : env.unauthenticatedContext();
+  const inbox = collection(context.firestore(), '_userMessages/owner/inbox');
+  const message = doc(inbox, 'private');
+  await assertFails(getDocs(inbox));
+  await assertFails(getDoc(message));
+  await assertFails(setDoc(doc(inbox, 'new'), { body: 'Forged' }));
+  await assertFails(updateDoc(message, { confirmedAt: 1 }));
+  await assertFails(deleteDoc(message));
+});
+
 it.each(['owner', 'intruder', null])(
   'denies direct onboarding metric access for %s',
   async (uid) => {
@@ -62,6 +73,7 @@ beforeEach(async () => {
         videoIds: ['private'],
       }),
       setDoc(doc(db, '_rateLimits/counter'), { count: 1, resetAt: 1000 }),
+      setDoc(doc(db, '_userMessages/owner/inbox/private'), { body: 'Private message' }),
     ]);
   });
 });
