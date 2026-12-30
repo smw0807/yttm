@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { ContactEmailLink } from '@/components/ContactEmailLink';
 import { Link } from '@/i18n/navigation';
-import { SITE_NAME, SITE_SHORT_NAME } from '@/lib/constants';
+import { SITE_NAME, SITE_OPERATOR, SITE_SHORT_NAME } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: `서비스 소개 | ${SITE_SHORT_NAME}`,
@@ -73,13 +74,12 @@ export default function AboutPage() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-base font-semibold text-gray-900">5. 연락처</h2>
+        <h2 className="mb-3 text-base font-semibold text-gray-900">5. 운영 및 문의</h2>
         <p>
-          서비스 관련 문의나 피드백은 아래 이메일로 보내주세요.
+          YTTM은 {SITE_OPERATOR}에서 운영합니다. 서비스에 관한 질문이나 의견은 아래 이메일로 보내
+          주세요.
           <br />
-          <a href="mailto:smw0807@gmail.com" className="text-red-600 hover:underline">
-            smw0807@gmail.com
-          </a>
+          <ContactEmailLink />
         </p>
       </section>
 
@@ -100,10 +100,7 @@ export default function AboutPage() {
         Chrome extension for in-page note-taking without leaving YouTube.
       </p>
       <p>
-        Contact:{' '}
-        <a href="mailto:smw0807@gmail.com" className="text-red-600 hover:underline">
-          smw0807@gmail.com
-        </a>
+        For questions or feedback, contact {SITE_OPERATOR} at <ContactEmailLink />.
       </p>
 
       <div className="mt-10">
