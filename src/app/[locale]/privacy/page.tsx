@@ -1,4 +1,5 @@
-import { SITE_NAME } from '@/lib/constants';
+import { ContactEmailLink } from '@/components/ContactEmailLink';
+import { SITE_NAME, SITE_OPERATOR } from '@/lib/constants';
 
 export const metadata = {
   title: `개인정보처리방침 | ${SITE_NAME}`,
@@ -9,7 +10,7 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-12 text-sm leading-relaxed text-gray-700">
       <h1 className="mb-2 text-2xl font-bold text-gray-900">개인정보처리방침</h1>
-      <p className="mb-8 text-xs text-gray-400">최종 수정일: 2026년 9월 13일</p>
+      <p className="mb-8 text-xs text-gray-400">최종 수정일: 2026년 12월 30일</p>
 
       <section className="mb-8">
         <h2 className="mb-3 text-base font-semibold text-gray-900">선택적 사용성 지표</h2>
@@ -126,21 +127,17 @@ export default function PrivacyPage() {
       <section className="mb-8">
         <h2 className="mb-3 text-base font-semibold text-gray-900">6. 데이터 삭제</h2>
         <p>
-          계정 및 메모 데이터 삭제를 원하시면{' '}
-          <a href="mailto:smw0807@gmail.com" className="text-red-600 hover:underline">
-            smw0807@gmail.com
-          </a>
-          로 문의하시거나 서비스 내 삭제 기능을 이용하세요.
+          계정 및 메모 데이터 삭제를 원하시면 <ContactEmailLink />로 문의하시거나 서비스 내 삭제
+          기능을 이용하세요.
         </p>
       </section>
 
       <section className="mb-8">
         <h2 className="mb-3 text-base font-semibold text-gray-900">7. 문의</h2>
         <p>
-          개인정보 관련 문의:{' '}
-          <a href="mailto:smw0807@gmail.com" className="text-red-600 hover:underline">
-            smw0807@gmail.com
-          </a>
+          개인정보 관련 문의는 {SITE_OPERATOR}에 이메일로 보내 주세요.
+          <br />
+          <ContactEmailLink />
         </p>
       </section>
 
@@ -159,11 +156,8 @@ export default function PrivacyPage() {
       <p className="mb-4">
         {SITE_NAME} collects your Google account email, display name, and profile photo for
         authentication, and stores notes you create in Google Firebase. We do not sell your data to
-        third parties or use it for advertising. You may request deletion of your data by contacting{' '}
-        <a href="mailto:smw0807@gmail.com" className="text-red-600 hover:underline">
-          smw0807@gmail.com
-        </a>
-        .
+        third parties or use it for advertising. For privacy questions or data deletion requests,
+        contact {SITE_OPERATOR} at <ContactEmailLink />.
       </p>
       <p className="mb-4">
         This site uses Kakao AdFit to display advertisements. Kakao may use cookies to serve
