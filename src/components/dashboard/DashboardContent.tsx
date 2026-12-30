@@ -11,25 +11,38 @@ import { DashboardVideosSection } from '@/components/dashboard/DashboardVideosSe
 import { useCollectionDialogs } from '@/hooks/useCollectionDialogs';
 import { OnboardingGuide } from '@/components/onboarding/OnboardingGuide';
 import { MetricsPreference } from '@/components/onboarding/MetricsPreference';
+import { MessageInbox } from '@/components/messages/MessageInbox';
+import type { UserMessage } from '@/lib/messages';
 import type { CollectionWithId, VideoWithId } from '@/types';
 
 interface Props {
   initialVideos: VideoWithId[];
   initialCollections: CollectionWithId[];
   userId: string;
+  messages: UserMessage[] | null;
 }
 
-export function DashboardContent({ initialVideos, initialCollections }: Props) {
+export function DashboardContent({ initialVideos, initialCollections, userId, messages }: Props) {
   const t = useTranslations('dashboard');
   const tc = useTranslations('collections');
   const collectionDialogs = useCollectionDialogs();
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6">
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-bold">{t('title')}</h1>
-        <Button onClick={collectionDialogs.openAdd}>{t('addVideo')}</Button>
+        <div className="flex items-center gap-2">
+          {messages && messages.length > 0 && (
+            <MessageInbox key={`${userId}:${messages[0].id}`} userId={userId} messages={messages} />
+          )}
+          <Button onClick={collectionDialogs.openAdd}>{t('addVideo')}</Button>
+        </div>
       </div>
+      {messages === null && (
+        <p role="status" className="mb-4 text-sm text-muted-foreground">
+          {t('messagesUnavailable')}
+        </p>
+      )}
 
       <OnboardingGuide onAddVideo={collectionDialogs.openAdd} videoId={initialVideos[0]?.id} />
 

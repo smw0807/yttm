@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, Mail } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import type { AdminUserRow } from '@/lib/firebase/admin-stats';
 
@@ -21,9 +23,11 @@ type Labels = {
 type Props = {
   user: AdminUserRow;
   labels: Labels;
+  onMessage: (user: AdminUserRow) => void;
 };
 
-export function UserDetailRow({ user, labels }: Props) {
+export function UserDetailRow({ user, labels, onMessage }: Props) {
+  const t = useTranslations('admin.messages');
   const [expanded, setExpanded] = useState(false);
   const [fetching, setFetching] = useState(false);
   const [detail, setDetail] = useState<DetailData | null>(null);
@@ -50,7 +54,26 @@ export function UserDetailRow({ user, labels }: Props) {
   return (
     <>
       <tr className="cursor-pointer hover:bg-muted/30" onClick={handleClick}>
-        <td className="px-4 py-3 text-muted-foreground">{user.email ?? '-'}</td>
+        <td className="px-4 py-3 text-muted-foreground">
+          <div className="flex items-center justify-between gap-3">
+            {user.email ?? '-'}
+            {user.email && !user.disabled && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="text-foreground"
+                aria-label={t('sendTo', { email: user.email })}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onMessage(user);
+                }}
+              >
+                <Mail />
+                {t('action')}
+              </Button>
+            )}
+          </div>
+        </td>
         <td className="px-4 py-3">{user.name ?? '-'}</td>
         <td className="px-4 py-3 text-right">{user.videoCount}</td>
         <td className="px-4 py-3 text-right">{user.collectionCount}</td>
